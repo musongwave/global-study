@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
 const INTERACTIVE = 'a, button, [role="button"], .liquid-glass'
+// Над полями ввода остаётся системный текстовый курсор — кастомный прячем
+const FORM_FIELDS = 'input, textarea, select'
 
 /** Кастомный курсор: золотая точка + пружинящее кольцо с пульсом. */
 export function CustomCursor() {
@@ -28,8 +30,15 @@ export function CustomCursor() {
     let rx = -100
     let ry = -100
     let visible = false
+    let overField = false
     let raf = 0
     let running = false
+
+    const applyVisibility = () => {
+      const opacity = visible && !overField ? '1' : '0'
+      dot.style.opacity = opacity
+      ring.style.opacity = opacity
+    }
 
     // Цикл живёт только пока кольцо догоняет точку — при простое rAF останавливается
     const step = () => {
@@ -58,19 +67,19 @@ export function CustomCursor() {
         rx = cx
         ry = cy
         visible = true
-        dot.style.opacity = '1'
-        ring.style.opacity = '1'
+        applyVisibility()
       }
       wake()
     }
     const onLeave = () => {
       visible = false
-      dot.style.opacity = '0'
-      ring.style.opacity = '0'
+      applyVisibility()
     }
     const onOver = (e: MouseEvent) => {
-      const hit = (e.target as Element | null)?.closest?.(INTERACTIVE)
-      ring.classList.toggle('expanded', !!hit)
+      const t = e.target as Element | null
+      overField = !!t?.closest?.(FORM_FIELDS)
+      ring.classList.toggle('expanded', !overField && !!t?.closest?.(INTERACTIVE))
+      applyVisibility()
     }
 
     document.addEventListener('mousemove', onMove)

@@ -71,6 +71,30 @@ describe('CustomCursor', () => {
     }
   })
 
+  it('скрывается над полем ввода (системный курсор) и возвращается вне его', () => {
+    mockMatchMedia(true, false)
+    const { container } = render(<CustomCursor />)
+    const dot = container.querySelector('.cursor-dot') as HTMLElement
+    const ring = container.querySelector('.cursor-ring') as HTMLElement
+
+    fireEvent.mouseMove(document, { clientX: 50, clientY: 50 })
+    expect(dot.style.opacity).toBe('1')
+
+    const input = document.createElement('input')
+    document.body.appendChild(input)
+    try {
+      fireEvent.mouseOver(input, { bubbles: true })
+      expect(dot.style.opacity).toBe('0')
+      expect(ring.style.opacity).toBe('0')
+
+      fireEvent.mouseOver(document.body, { bubbles: true })
+      expect(dot.style.opacity).toBe('1')
+      expect(ring.style.opacity).toBe('1')
+    } finally {
+      input.remove()
+    }
+  })
+
   it('точка и кольцо появляются при движении мыши и скрываются при уходе с экрана', () => {
     mockMatchMedia(true, false)
     const { container } = render(<CustomCursor />)

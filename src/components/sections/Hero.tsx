@@ -1,8 +1,8 @@
 import { LinkButton } from '../ui/Button'
 import { HeroParticles } from './HeroParticles'
 
-const HERO_PHOTO =
-  'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1800&q=80&auto=format'
+const HERO_PHOTO_BASE = 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da'
+const heroSrc = (w: number) => `${HERO_PHOTO_BASE}?w=${w}&q=80&auto=format`
 
 const HERO_STATS = [
   { num: '3000+', label: 'студентов поступили' },
@@ -13,11 +13,12 @@ const HERO_STATS = [
 export function Hero() {
   return (
     <section id="hero" className="relative min-h-screen flex items-center overflow-hidden bg-[#06070b]">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${HERO_PHOTO})` }}
-        role="img"
-        aria-label="Читальный зал университетской библиотеки"
+      <img
+        src={heroSrc(1800)}
+        srcSet={`${heroSrc(800)} 800w, ${heroSrc(1200)} 1200w, ${heroSrc(1800)} 1800w`}
+        sizes="100vw"
+        alt="Читальный зал университетской библиотеки"
+        className="absolute inset-0 w-full h-full object-cover object-center"
       />
       <div
         className="absolute inset-0"
