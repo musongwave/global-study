@@ -16,6 +16,7 @@ export function Header({ onMenuToggle, menuOpen, onCategorySelect, isDark, onThe
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 60)
+    handler() // страница могла открыться по якорю (#posts) уже прокрученной
     window.addEventListener('scroll', handler, { passive: true })
     return () => window.removeEventListener('scroll', handler)
   }, [])

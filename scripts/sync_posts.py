@@ -348,6 +348,8 @@ def main() -> None:
             seen.add(key)
             unique.append(p)
 
+    # Свежие сверху по id поста (в канал могут попасть и старые посты со страницы)
+    unique.sort(key=lambda p: p.get("id", 0), reverse=True)
     unique = unique[:MAX_STORE]   # не храним больше MAX_STORE постов
 
     save_posts(unique)
