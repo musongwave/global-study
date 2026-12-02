@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { usePosts, usePostCounts } from '../../hooks/usePosts'
 import { Pill } from '../ui/Pill'
 import { LinkButton } from '../ui/Button'
@@ -85,10 +85,10 @@ export function Posts({
             Ничего не найдено. Попробуй другой запрос.
           </p>
         ) : (
-          <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" layout>
+          <m.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" layout>
             <AnimatePresence mode="popLayout">
               {visiblePosts.map(post => (
-                <motion.article
+                <m.article
                   key={post.id}
                   layout
                   initial={{ opacity: 0, scale: 0.95 }}
@@ -126,10 +126,10 @@ export function Posts({
                       </button>
                     </div>
                   </div>
-                </motion.article>
+                </m.article>
               ))}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         )}
 
         {visibleCount < posts.length && (

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { cn } from '../../lib/cn'
 
 interface SectionHeadingProps {
@@ -18,7 +18,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   const centered = align === 'center'
   return (
-    <motion.div
+    <m.div
       className={cn(centered && 'text-center', className)}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -33,6 +33,6 @@ export function SectionHeading({
           {subtitle}
         </p>
       )}
-    </motion.div>
+    </m.div>
   )
 }

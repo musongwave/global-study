@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { LinkButton } from '../ui/Button'
 import { SectionHeading } from '../ui/SectionHeading'
 
@@ -60,7 +60,7 @@ export function SuccessStories() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           {STORIES.map((s, i) => (
-            <motion.div
+            <m.div
               key={i}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -88,7 +88,7 @@ export function SuccessStories() {
                   </div>
                 </figcaption>
               </figure>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 

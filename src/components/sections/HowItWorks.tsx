@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { SectionHeading } from '../ui/SectionHeading'
 
 function IconChat() {
@@ -60,7 +60,7 @@ export function HowItWorks() {
           <div className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-px bg-gold/20" />
 
           {STEPS.map((step, i) => (
-            <motion.div
+            <m.div
               key={i}
               className="flex flex-col items-center text-center relative"
               initial={{ opacity: 0, y: 30 }}
@@ -74,7 +74,7 @@ export function HowItWorks() {
               <span className="text-xs text-gold font-semibold mb-2">Шаг {i + 1}</span>
               <h3 className="font-syne font-bold text-gray-900 dark:text-white mb-2">{step.title}</h3>
               <p className="text-sm text-gray-500 dark:text-white/60 leading-relaxed">{step.desc}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

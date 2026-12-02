@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { SectionHeading } from '../ui/SectionHeading'
 import { universities } from '../../data/universities'
 import type { University } from '../../types/university'
@@ -50,7 +50,7 @@ export function Universities({ onSelectUni }: UniversitiesProps) {
           className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide snap-x"
         >
           {universities.map(uni => (
-            <motion.button
+            <m.button
               key={uni.name}
               onClick={() => onSelectUni(uni)}
               className="liquid-glass group relative flex-shrink-0 w-72 min-h-[248px] p-6 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-white/10 text-left hover:border-gold/40 snap-start overflow-hidden flex flex-col"
@@ -85,7 +85,7 @@ export function Universities({ onSelectUni }: UniversitiesProps) {
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </span>
-            </motion.button>
+            </m.button>
           ))}
         </div>
         <p className="text-center text-gray-400 dark:text-white/40 text-sm mt-6">

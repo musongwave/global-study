@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { SectionHeading } from '../ui/SectionHeading'
 
 const FAQS = [
@@ -52,7 +52,7 @@ export function FAQ() {
 
         <div className="space-y-3">
           {FAQS.map((faq, i) => (
-            <motion.div
+            <m.div
               key={i}
               className="border border-gray-100 dark:border-white/10 rounded-xl overflow-hidden"
               initial={{ opacity: 0, y: 15 }}
@@ -77,7 +77,7 @@ export function FAQ() {
               </button>
               <AnimatePresence initial={false}>
                 {openIndex === i && (
-                  <motion.div
+                  <m.div
                     id={`faq-answer-${i}`}
                     role="region"
                     initial={{ height: 0 }}
@@ -89,10 +89,10 @@ export function FAQ() {
                     <p className="px-5 pb-4 text-sm text-gray-500 dark:text-white/60 leading-relaxed">
                       {faq.a}
                     </p>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

@@ -1,11 +1,11 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { LinkButton } from '../ui/Button'
 
 export function Destinations() {
   return (
     <section id="destinations" className="py-24 bg-gray-50 dark:bg-zinc-950">
       <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -27,8 +27,8 @@ export function Destinations() {
           <LinkButton href="#contact" variant="gold">
             Получить консультацию
           </LinkButton>
-        </motion.div>
-        <motion.div
+        </m.div>
+        <m.div
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -40,7 +40,7 @@ export function Destinations() {
               className="object-cover w-full h-80 block"
             />
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

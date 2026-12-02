@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import type { Category } from '../../types/post'
 
 interface MobileMenuProps {
@@ -11,7 +11,7 @@ export function MobileMenu({ isOpen, onClose, onCategorySelect }: MobileMenuProp
   return (
     <AnimatePresence>
       {isOpen && (
-        <motion.div
+        <m.div
           className="fixed inset-0 z-30 bg-white dark:bg-black flex flex-col items-center justify-center"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -53,7 +53,7 @@ export function MobileMenu({ isOpen, onClose, onCategorySelect }: MobileMenuProp
               контакты
             </a>
           </nav>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { motion, useInView, animate } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 
 interface StatItem {
   value: number
@@ -28,18 +28,22 @@ function StatCounter({ value, suffix, label }: StatItem) {
       return
     }
 
-    const controls = animate(0, value, {
-      duration: 1.5,
-      ease: 'easeOut',
-      onUpdate(v) {
-        node.textContent = Math.round(v).toLocaleString('ru-RU')
-      },
-    })
-    return () => controls.stop()
+    // Свой rAF-твин вместо animate(): тот тянет весь движок в основной бандл
+    const duration = 1500
+    const start = performance.now()
+    let frame = 0
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration)
+      const eased = 1 - Math.pow(1 - t, 3) // easeOutCubic
+      node.textContent = Math.round(value * eased).toLocaleString('ru-RU')
+      if (t < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
   }, [isInView, value])
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       className="liquid-glass text-center px-3 py-6 sm:p-6 rounded-2xl bg-black/5 dark:bg-white/5 border border-gray-200 dark:border-white/10 backdrop-blur-sm hover:border-gold/40 cursor-default"
     >
@@ -48,7 +52,7 @@ function StatCounter({ value, suffix, label }: StatItem) {
         {suffix}
       </div>
       <div className="text-gray-500 dark:text-white/60 text-sm mt-2">{label}</div>
-    </motion.div>
+    </m.div>
   )
 }
 

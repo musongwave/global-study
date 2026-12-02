@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { LinkButton } from '../ui/Button'
 import { KineticGrid } from './KineticGrid'
 
@@ -7,7 +7,7 @@ export function CTA() {
     <section className="relative overflow-hidden py-28 bg-[#0b0a06] border-y border-white/10">
       <KineticGrid />
       <div className="container mx-auto px-6 text-center relative z-10">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -29,7 +29,7 @@ export function CTA() {
           >
             Открыть Telegram
           </LinkButton>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

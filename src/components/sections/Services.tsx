@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { SectionHeading } from '../ui/SectionHeading'
 
 function IconUniversity() {
@@ -56,7 +56,7 @@ export function Services() {
         <SectionHeading kicker="Что мы делаем" title="Наши услуги" className="mb-12" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {SERVICES.map((s, i) => (
-            <motion.div
+            <m.div
               key={s.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -70,7 +70,7 @@ export function Services() {
                 <h3 className="font-syne text-xl font-bold text-gray-900 dark:text-white mb-3">{s.title}</h3>
                 <p className="text-gray-500 dark:text-white/60 text-sm leading-relaxed">{s.desc}</p>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
