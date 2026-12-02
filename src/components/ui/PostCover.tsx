@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactElement } from 'react'
 import { postImageUrl } from '../../lib/postImage'
 import type { Post } from '../../types/post'
 
@@ -9,7 +9,7 @@ const COVER_TINT: Record<Post['category'], string> = {
   ресурсы: 'from-violet-900/70',
 }
 
-const COVER_ICON: Record<Post['category'], JSX.Element> = {
+const COVER_ICON: Record<Post['category'], ReactElement> = {
   новости: <path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Zm13 4h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5" />,
   образование: <path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 2.5 9 2.5 12 0v-5" />,
   возможности: <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z" />,
