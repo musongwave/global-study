@@ -18,6 +18,7 @@ import { ScrollToTop } from './components/ui/ScrollToTop'
 import { CustomCursor } from './components/ui/CustomCursor'
 import { initLiquidGlass } from './lib/liquidGlass'
 import type { Post, Category } from './types/post'
+import { postImageUrl } from './lib/postImage'
 import type { University } from './types/university'
 
 export default function App() {
@@ -110,6 +111,14 @@ export default function App() {
       <Modal isOpen={selectedPost !== null} onClose={() => setSelectedPost(null)}>
         {selectedPost && (
           <div>
+            {selectedPost.image && (
+              <img
+                src={postImageUrl(selectedPost.image)}
+                alt=""
+                className="w-full h-48 object-cover rounded-xl mb-5"
+                onError={(e) => { e.currentTarget.style.display = 'none' }}
+              />
+            )}
             <p className="text-gold text-xs mb-3">
               {new Date(selectedPost.date).toLocaleDateString('ru-RU', {
                 day: 'numeric',

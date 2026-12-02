@@ -2,14 +2,15 @@ name: Синхронизация постов из Telegram
 
 on:
   workflow_dispatch:
-    # Запуск только вручную из вкладки Actions на GitHub
-    # Автозапуск по расписанию включим в финале
+  schedule:
+    - cron: '0 6 * * *'   # каждый день в 06:00 UTC (11:00 Ташкент)
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     permissions:
-      contents: write   # нужно для git push
+      contents: write   # git push
+      actions: write    # запуск деплоя после новых постов
 
     steps:
       - name: Клонировать репозиторий
@@ -17,18 +18,45 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Проверить ключ Anthropic
+        id: key
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::Секрет ANTHROPIC_API_KEY не задан — синхронизация пропущена"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Установить Python 3.11
+        if: steps.key.outputs.ok == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Установить зависимости
-        run: pip install anthropic
+        if: steps.key.outputs.ok == 'true'
+        run: pip install "anthropic==0.97.0" "pydantic>=2,<3"
 
       - name: Синхронизировать посты
+        if: steps.key.outputs.ok == 'true'
+        id: sync
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python scripts/sync_posts.py
+        run: |
+          before=$(git rev-parse HEAD)
+          python scripts/sync_posts.py
+          if [ "$(git rev-parse HEAD)" != "$before" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Задеплоить на GitHub Pages
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
 
       - name: Отчёт
         if: always()

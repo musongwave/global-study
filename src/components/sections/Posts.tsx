@@ -4,6 +4,7 @@ import { usePosts, usePostCounts } from '../../hooks/usePosts'
 import { Pill } from '../ui/Pill'
 import { LinkButton } from '../ui/Button'
 import { SectionHeading } from '../ui/SectionHeading'
+import { PostCover } from '../ui/PostCover'
 import type { Category, Post } from '../../types/post'
 
 const CATEGORIES: { label: string; value: Category }[] = [
@@ -19,13 +20,6 @@ const BADGE_COLORS: Record<string, string> = {
   образование: 'bg-emerald-950/60 text-emerald-200',
   возможности: 'bg-[#3a2f10]/60 text-[#ffe9a8]',
   ресурсы: 'bg-purple-950/60 text-purple-200',
-}
-
-const CATEGORY_ICONS: Record<string, string> = {
-  новости: '📰',
-  образование: '🎓',
-  возможности: '🌟',
-  ресурсы: '📚',
 }
 
 interface PostsProps {
@@ -63,7 +57,7 @@ export function Posts({
 
         <div className="flex flex-col sm:flex-row gap-4 mb-8">
           <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map(cat => (
+            {CATEGORIES.filter(cat => cat.value === 'all' || (counts[cat.value] ?? 0) > 0 || activeCategory === cat.value).map(cat => (
               <Pill
                 key={cat.value}
                 active={activeCategory === cat.value}
@@ -102,17 +96,8 @@ export function Posts({
                   exit={{ opacity: 0, scale: 0.95 }}
                 >
                   <div className="liquid-glass h-full flex flex-col rounded-2xl bg-black/5 dark:bg-white/5 border border-gray-200 dark:border-white/10 overflow-hidden hover:border-gold/30">
-                    <div className="relative w-full h-48 bg-gradient-to-br from-gray-200 to-gray-300 dark:from-zinc-800 dark:to-zinc-900">
-                      <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                        <span className="text-5xl opacity-20">{CATEGORY_ICONS[post.category] ?? '📖'}</span>
-                      </div>
-                      <img
-                        src={post.image}
-                        alt={post.title}
-                        className="absolute inset-0 w-full h-full object-cover"
-                        loading="lazy"
-                        onError={(e) => { e.currentTarget.style.display = 'none' }}
-                      />
+                    <div className="relative w-full h-48">
+                      <PostCover post={post} className="absolute inset-0" />
                       <span
                         className={`absolute top-3 left-3 px-2 py-1 rounded-full text-xs font-medium backdrop-blur-sm ${
                           BADGE_COLORS[post.category] ?? 'bg-black/50 text-white'
