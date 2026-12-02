@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Key Constraints
 
 - **Язык UI**: только русский — никакого английского в пользовательском интерфейсе
-- **Стек**: Vite + React 18 + TypeScript + Tailwind CSS + Framer Motion
+- **Стек**: Vite + React 19 + TypeScript + Tailwind CSS + Framer Motion
 - **Mobile-first**: адаптивность обязательна
 - **Хостинг**: два параллельных деплоя — GitHub Pages и AWS CloudFront
 
@@ -99,7 +99,7 @@ Tailwind `darkMode: 'class'` — класс `dark` добавляется на `
   "title": "Заголовок на русском (40-80 символов)",
   "preview": "Краткое описание (150-250 символов)",
   "text": "Полный текст поста",
-  "image": "https://images.unsplash.com/photo-...",
+  "image": "assets/posts/42.jpg",
   "tags": ["стипендия", "европа"],
   "tg_link": "https://t.me/globalstudyuzz/42"
 }
@@ -107,16 +107,20 @@ Tailwind `darkMode: 'class'` — класс `dark` добавляется на `
 
 **Допустимые категории:** `образование`, `новости`, `возможности`, `ресурсы`
 
-Изображения постов — Unsplash CDN (`https://images.unsplash.com/photo-{ID}?w=800&h=400&fit=crop&auto=format`). При ошибке загрузки показывается градиент + emoji-иконка категории.
+Изображения постов — локальные копии фото из Telegram в `public/assets/posts/<id>.jpg` (ссылки CDN Telegram протухают, поэтому скрипт синка их скачивает). В JSON путь относительный, фронт добавляет `BASE_URL` (`src/lib/postImage.ts`). Пустой `image` или ошибка загрузки → фирменная заглушка `PostCover` (градиент категории + иконка).
 
 ## Синхронизация контента
 
-`scripts/sync_posts.py` — запускается через GitHub Actions (`sync.yml`, только вручную):
+`scripts/sync_posts.py` — запускается через GitHub Actions (`sync.yml`: ежедневно в 06:00 UTC + вручную):
 
-1. Скрапит `t.me/s/globalstudyuzz`
-2. Передаёт посты в Claude Haiku API (`claude-haiku-4-5`)
+1. Скрапит `t.me/s/globalstudyuzz`, берёт только фото/превью видео (не иконки эмодзи) и скачивает их в `public/assets/posts/`
+2. Передаёт посты в Claude Haiku 5.5 (`claude-haiku-5-5`, `messages.parse` + pydantic-схема)
 3. Обновляет `data/posts.json` (максимум 50 постов, новые — в начале)
-4. Делает `git commit + push`
+4. Делает `git commit + push`; при новых постах workflow запускает `deploy.yml` (только GitHub Pages)
+
+Без секрета `ANTHROPIC_API_KEY` в репозитории workflow пропускает синк с предупреждением.
+
+`python3 scripts/sync_posts.py --refresh-images` — без Claude: перекачивает фото сохранённых постов и убирает посты, удалённые из канала.
 
 Запуск локально:
 ```bash
