@@ -28,7 +28,7 @@ export function PostCover({ post, className = '' }: PostCoverProps) {
   const showImage = src && !failed
 
   return (
-    <div className={`relative overflow-hidden bg-zinc-900 ${className}`}>
+    <div className={`overflow-hidden bg-zinc-900 ${className || 'relative'}`}>
       {showImage ? (
         <img
           src={src}

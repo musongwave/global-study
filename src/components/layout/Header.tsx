@@ -48,7 +48,9 @@ export function Header({ onMenuToggle, menuOpen, onCategorySelect, isDark, onThe
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled ? 'bg-white/95 dark:bg-zinc-900/95 backdrop-blur shadow-sm dark:shadow-none' : ''
+        // Над тёмным hero шапка всегда в «тёмном» режиме — иначе в светлой теме
+        // логотип и меню (тёмный текст) теряются на фоне фото.
+        scrolled ? 'bg-white/95 dark:bg-zinc-900/95 backdrop-blur shadow-sm dark:shadow-none' : 'dark'
       }`}
     >
       <div className="container mx-auto px-6 h-16 flex items-center justify-between">

@@ -33,7 +33,7 @@ export function Hero() {
           <p className="text-gold font-syne text-sm font-semibold tracking-widest uppercase mb-4">
             Агентство международного образования
           </p>
-          <h1 className="font-syne text-5xl md:text-7xl font-bold leading-tight mb-6 text-white">
+          <h1 className="font-syne text-4xl sm:text-5xl md:text-7xl font-bold leading-tight mb-6 text-white">
             Обучение за рубежом
             <br />
             <span className="text-white/55">с гарантированной поддержкой</span>

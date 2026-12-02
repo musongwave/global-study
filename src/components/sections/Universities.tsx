@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { SectionHeading } from '../ui/SectionHeading'
 import { universities } from '../../data/universities'
 import type { University } from '../../types/university'
+import { monogram } from '../../lib/monogram'
 
 interface UniversitiesProps {
   onSelectUni: (uni: University) => void
@@ -13,7 +14,7 @@ export function Universities({ onSelectUni }: UniversitiesProps) {
 
   const scroll = (dir: 'prev' | 'next') => {
     carouselRef.current?.scrollBy({
-      left: dir === 'next' ? 300 : -300,
+      left: dir === 'next' ? 304 : -304,
       behavior: 'smooth',
     })
   }
@@ -52,12 +53,38 @@ export function Universities({ onSelectUni }: UniversitiesProps) {
             <motion.button
               key={uni.name}
               onClick={() => onSelectUni(uni)}
-              className="liquid-glass flex-shrink-0 w-48 p-6 rounded-2xl bg-black/5 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-left hover:border-gold/40 snap-start"
+              className="liquid-glass group relative flex-shrink-0 w-72 min-h-[248px] p-6 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-white/10 text-left hover:border-gold/40 snap-start overflow-hidden flex flex-col"
             >
-              <div className="text-3xl mb-3">{uni.flag}</div>
-              <div className="text-gray-900 dark:text-white font-semibold text-sm leading-tight mb-1">{uni.name}</div>
-              <div className="text-gold text-xs">{uni.country}</div>
-              <div className="text-gray-400 dark:text-white/40 text-xs mt-2">Нажмите для деталей</div>
+              {/* цветное свечение флага */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-6 -top-8 text-[140px] leading-none blur-2xl opacity-25 dark:opacity-30 select-none"
+              >
+                {uni.flag}
+              </span>
+              <div className="relative flex items-center gap-3 mb-5">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#f3d77a] via-gold to-gold-dark p-px shadow-[0_6px_20px_-6px_rgba(212,175,55,.55)]">
+                  <div className="w-full h-full rounded-[11px] bg-white dark:bg-zinc-950 flex items-center justify-center font-inter font-extrabold text-[13px] tracking-tight text-gold-dark dark:text-gold">
+                    {monogram(uni.name)}
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-xs text-gold-dark dark:text-gold">
+                  <span aria-hidden="true">{uni.flag}</span>
+                  {uni.country}
+                </span>
+              </div>
+              <div className="relative font-syne font-bold text-gray-900 dark:text-white text-lg leading-tight mb-3">
+                {uni.name}
+              </div>
+              <p className="relative text-gray-500 dark:text-white/50 text-xs leading-relaxed line-clamp-2 mb-4">
+                {uni.funding}
+              </p>
+              <span className="relative mt-auto inline-flex items-center gap-1 text-gold text-sm font-medium">
+                Подробнее
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 group-hover:translate-x-1">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
             </motion.button>
           ))}
         </div>
